@@ -28,12 +28,12 @@ proc runScheduler() =
 # Coroutines with while true and direct yield - marked as closure
 iterator helloTask(): int {.closure.} =
   while true:
-    echo "hello (", getTime().format("HH:mm:ss"), ")"
+    echo "hello (", getTime().format("HH:mm:ss.s"), ")"
     yield 5000
 
 iterator worldTask(): int {.closure.} =
   while true:
-    echo "world (", getTime().format("HH:mm:ss"), ")"
+    echo "world (", getTime().format("HH:mm:ss.s"), ")"
     yield 3000
 
 when isMainModule:
