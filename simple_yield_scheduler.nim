@@ -10,6 +10,9 @@ type
 
 var scheduler: Scheduler
 
+template sleep(ms: int): untyped =
+  yield ms
+
 proc addTask*(self: var Scheduler, coroutine: Coroutine) =
   for i in 0..<self.coroutines.len:
     if self.coroutines[i] == nil:
@@ -27,20 +30,20 @@ proc run*(self: var Scheduler) =
       if self.coroutines[i] != nil and currentTime >= self.sleepUntil[i]:
         let sleepTime = self.coroutines[i]()
         if sleepTime > 0:
-          self.sleepUntil[i] = currentTime + (float(sleepTime) / 1000.0)
+          self.sleepUntil[i] = currentTime + (sleepTime.float / 1000.0)
     
-    sleep(10)
+    os.sleep(10)
 
 # Coroutine with while true loop and yield - marked as closure
 iterator helloCoroutine(): int {.closure.} =
   while true:
     echo "hello (", getTime().format("HH:mm:ss"), ")"
-    yield 5000
+    sleep 5000
 
 iterator worldCoroutine(): int {.closure.} =
   while true:
     echo "world (", getTime().format("HH:mm:ss"), ")"
-    yield 3000
+    sleep 3000
 
 when isMainModule:
   var sched = Scheduler()
