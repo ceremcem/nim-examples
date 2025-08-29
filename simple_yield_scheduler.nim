@@ -1,14 +1,11 @@
-# simple_scheduler.nim
 import times
 import std/os
 
 type
-  Coroutine = iterator(): int {.closure.}  # Added {.closure.}
+  Coroutine = iterator(): int {.closure.}  
   Scheduler = object
     coroutines: array[2, Coroutine]
     sleepUntil: array[2, float]
-
-var scheduler: Scheduler
 
 template sleep(ms: int): untyped =
   yield ms
@@ -37,12 +34,12 @@ proc run*(self: var Scheduler) =
 # Coroutine with while true loop and yield - marked as closure
 iterator helloCoroutine(): int {.closure.} =
   while true:
-    echo "hello (", getTime().format("HH:mm:ss"), ")"
+    echo "hello(", getTime().format("HH:mm:ss"), ")"
     sleep 5000
 
 iterator worldCoroutine(): int {.closure.} =
   while true:
-    echo "world (", getTime().format("HH:mm:ss"), ")"
+    echo "world(", getTime().format("HH:mm:ss"), ")"
     sleep 3000
 
 when isMainModule:
